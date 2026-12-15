@@ -1,0 +1,9 @@
+# Runtime dependencies for the Group 3 application.
+# The AI/ML and Backend subteams should pin these properly once the model is selected.
+# Model weights are NOT listed here; they are downloaded at runtime.
+
+transformers>=4.44
+torch>=2.2
+accelerate>=0.33
+gradio>=4.40
+python-dotenv>=1.0

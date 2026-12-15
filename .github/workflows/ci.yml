@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  checks:
+    name: Lint, weight-file guard & tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # Only lightweight tools are installed; no torch, no model weights.
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Block model weight files
+        run: |
+          found=$(git ls-files | grep -Ei '\.(bin|safetensors|pt|pth|ckpt|gguf|ggml|onnx|h5|tflite)$' || true)
+          if [ -n "$found" ]; then
+            echo "::error::Model weight files must not be committed:"
+            echo "$found"
+            exit 1
+          fi
+          echo "No model weight files found."
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Syntax check
+        run: python -m compileall -q ai backend frontend tests
+
+      - name: Run tests
+        run: pytest -v
