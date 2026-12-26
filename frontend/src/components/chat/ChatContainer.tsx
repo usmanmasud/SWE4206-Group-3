@@ -54,7 +54,7 @@ export function ChatContainer() {
           onInsertPrompt={insertPrompt}
         />
       ))}
-      <div ref={endRef} aria-hidden="true" />
+      <div ref={endRef} aria-hidden="true" className="scroll-mb-36" />
     </section>
   )
 }
