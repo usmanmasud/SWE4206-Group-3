@@ -1,15 +1,25 @@
+import { ChatContainer } from '@/components/chat/ChatContainer'
+import { MessageInput } from '@/components/chat/MessageInput'
+import { AppHeader } from '@/components/layout/AppHeader'
+import { AppLayout } from '@/components/layout/AppLayout'
+
 function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-light-surface px-page-margin">
-      <div className="flex flex-col items-center gap-gutter-sm text-center">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">
-          Exam Assistant
-        </h1>
-        <p className="font-body text-body-md text-light-on-surface-variant">
-          Your personal examination preparation assistant.
-        </p>
-      </div>
-    </main>
+    <AppLayout
+      header={<AppHeader />}
+      footer={
+        <footer
+          id="composer"
+          className="sticky bottom-0 z-20 border-t border-light-outline-variant bg-light-surface/95"
+        >
+          <div className="mx-auto max-w-4xl px-gutter-lg py-gutter-md sm:px-page-margin sm:py-gutter-lg">
+            <MessageInput />
+          </div>
+        </footer>
+      }
+    >
+      <ChatContainer />
+    </AppLayout>
   )
 }
 
