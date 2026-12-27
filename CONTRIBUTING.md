@@ -91,3 +91,44 @@ Use the format `type(scope): short summary`, for example:
 - Python: checked by [`ruff`](https://docs.astral.sh/ruff/). Run `ruff check .` before pushing.
 - Tests: [`pytest`](https://docs.pytest.org/). Run `pytest` before pushing.
 - Tests must **not** download model weights. Mock the model in unit tests.
+
+## Continuous integration
+
+The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests.
+It checks Python formatting rules with Ruff, compiles Python files and runs
+the repository tests. When a backend or frontend package is present, CI also
+installs its locked dependencies and runs the corresponding checks.
+
+For local checks, use Python 3.11 and Node.js 22 (a current 22.x release).
+
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check .
+python -m compileall -q ai backend tests
+python -m pytest -v
+
+# Run when backend/package.json exists
+cd backend
+npm ci
+npm test
+cd ..
+
+# Run when frontend/package.json exists
+cd frontend
+npm ci
+npm run lint
+npm run test:run
+npm run build
+cd ..
+```
+
+The Node checks are skipped on branches without the relevant package.
+Automated tests should use the existing mocks or in-memory database and must
+not require a running model server or downloaded model weights. The AI smoke
+test requires a local model server and is run manually as described in
+[ai/README.md](ai/README.md).
+
+If CI fails, open the failing job in GitHub Actions, reproduce the command
+locally, fix the issue on the same feature branch, and push the correction.
+Request a QA review once checks pass. The course tutor handles merges into
+`main`.

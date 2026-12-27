@@ -2,31 +2,27 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  checks:
-    name: Lint, weight-file guard & tests
+  repository:
+    name: Repository checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-
-      # Only lightweight tools are installed; no torch, no model weights.
-      - name: Install dev dependencies
-        run: pip install -r requirements-dev.txt
-
-      - name: Block model weight files
+          cache-dependency-path: requirements-dev.txt
+      - name: Install lightweight test tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check for tracked model weights
         run: |
           found=$(git ls-files | grep -Ei '\.(bin|safetensors|pt|pth|ckpt|gguf|ggml|onnx|h5|tflite)$' || true)
           if [ -n "$found" ]; then
@@ -34,13 +30,71 @@ jobs:
             echo "$found"
             exit 1
           fi
-          echo "No model weight files found."
-
-      - name: Lint (ruff)
+      - name: Lint Python
         run: ruff check .
+      - name: Check Python syntax
+        run: python -m compileall -q ai backend tests
+      - name: Run repository tests
+        run: python -m pytest -v
 
-      - name: Syntax check
-        run: python -m compileall -q ai backend frontend tests
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for backend package
+        id: package
+        run: |
+          if [ -f backend/package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Backend package not present on this branch yet."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.package.outputs.present == 'true'
+        with:
+          node-version: "22"
+      - name: Install backend dependencies
+        if: steps.package.outputs.present == 'true'
+        working-directory: backend
+        run: npm ci
+      - name: Run backend tests
+        if: steps.package.outputs.present == 'true'
+        working-directory: backend
+        run: npm test
 
-      - name: Run tests
-        run: pytest -v
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for frontend package
+        id: package
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Frontend package not present on this branch yet."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.package.outputs.present == 'true'
+        with:
+          node-version: "22"
+      - name: Install frontend dependencies
+        if: steps.package.outputs.present == 'true'
+        working-directory: frontend
+        run: npm ci
+      - name: Lint frontend
+        if: steps.package.outputs.present == 'true'
+        working-directory: frontend
+        run: npm run lint
+      - name: Run frontend tests
+        if: steps.package.outputs.present == 'true'
+        working-directory: frontend
+        run: npm run test:run
+      - name: Build frontend
+        if: steps.package.outputs.present == 'true'
+        working-directory: frontend
+        run: npm run build
