@@ -1,134 +1,99 @@
-# Contributing to SWE4206 Group 3
+# Contributing to the SWE4206 Group 3 Exam Assistant
 
-Thank you for contributing! Every group member is expected to contribute **verifiable** work through the workflow below.
+Every group member must contribute **verifiable** work (commits, Pull Requests, reviews, issues) through the workflow below.
 
 ## Ground Rules
 
 1. **Never commit directly to `main`.**
-2. **Never merge a Pull Request into `main`.** Only the course tutor merges.
-3. **Never commit model weights** (`.bin`, `.safetensors`, `.pt`, `.pth`, `.gguf`, `.onnx`, etc.). Models load at runtime.
-4. **Never use proprietary AI models or APIs** (Gemini, Claude, ChatGPT/OpenAI, Grok, Copilot, or similar).
-5. **Never commit secrets.** Put tokens in a local `.env` file (already git-ignored).
+2. **Never merge a Pull Request into `main`.** Only the course tutor merges into `main`.
+3. **Never commit model weights** (`.gguf`, `.bin`, `.safetensors`, `.pt`, `.onnx`, …). The model is downloaded separately; see [ai/README.md](ai/README.md). CI fails if a weight file is tracked.
+4. **Never use proprietary AI models or APIs** (Gemini, Claude, ChatGPT/OpenAI, Grok, Copilot, or similar). Only the local GRAFT-1B-Agentic model is used.
+5. **Never commit secrets.** Keep settings in a local `.env` (git-ignored); only `.env.example` files are committed.
+
+## Branches
+
+| Branch | Purpose |
+|---|---|
+| `main` | Released work. Merged **only by the tutor**. |
+| `dev` | Integration branch. Feature PRs target `dev` and need QA approval plus green CI. |
+| `feature/*`, `fix/*`, `docs/*`, `test/*`, `chore/*` | Your work, in your fork. |
+
+When `dev` is ready, the PM opens a `dev → main` Pull Request for the tutor.
 
 ## One-Time Setup
 
 ```bash
-git --version                                   # confirm Git is installed
 git config --global user.name  "Your Full Name"
-git config --global user.email "your-email@example.com"   # use the email linked to your GitHub account
+git config --global user.email "the-email-on-your-github-account@example.com"
 ```
 
-1. **Fork** the group repository on GitHub (top-right "Fork" button).
-2. Clone **your fork**:
+Use **your own** name and the email linked to **your** GitHub account, so that your commits count as yours. Do not commit from a teammate's computer under their identity.
+
+1. **Fork** <https://github.com/usmanmasud/SWE4206-Group-3> on GitHub.
+2. Clone your fork and add the group repo as `upstream`:
    ```bash
    git clone https://github.com/<your-username>/SWE4206-Group-3.git
    cd SWE4206-Group-3
-   ```
-3. Add the group repository as `upstream`:
-   ```bash
-   git remote add upstream https://github.com/<group-org-or-owner>/SWE4206-Group-3.git
+   git remote add upstream https://github.com/usmanmasud/SWE4206-Group-3.git
    ```
 
 ## Daily Workflow
 
 ```bash
-# 1. Sync with the group repo
-git checkout main
-git pull upstream main
-git push origin main
-
-# 2. Create a feature branch
-git checkout -b feature/<short-description>
-
-# 3. Work, then commit with a meaningful message
+git fetch upstream
+git checkout -b feature/<short-description> upstream/dev   # start from the latest dev
+# ...work...
 git add <files>
-git commit -m "feat(backend): add /generate endpoint with input validation"
-
-# 4. Push to YOUR fork
+git commit -m "feat(frontend): show loading message while the model replies"
 git push origin feature/<short-description>
 ```
 
-5. On GitHub, open a **Pull Request** from your fork's branch into the group repo's `main`.
-6. Fill in the PR template and link the issue (e.g. `Closes #12`).
-7. Request review from at least one **QA/Code Reviewer**.
-8. Address review comments with new commits on the same branch.
-9. Once approved and CI passes, the **tutor** merges it.
+Then on GitHub:
 
-## Branch Naming
-
-| Prefix | Use for | Example |
-|---|---|---|
-| `feature/` | New functionality | `feature/gradio-chat-ui` |
-| `fix/` | Bug fixes | `fix/empty-prompt-crash` |
-| `docs/` | Documentation | `docs/model-research-jane` |
-| `test/` | Tests | `test/backend-validation` |
-| `chore/` | Setup / config / CI | `chore/ci-ruff` |
+1. Open a **Pull Request** from your fork's branch into `usmanmasud/SWE4206-Group-3` → **`dev`**.
+2. Fill in the PR template and link the issue (`Closes #12`).
+3. Request a review from a **QA/Code Reviewer** (Yasir Isiaka Sallau, Abdussalam Muhammad Hassan or Ridwan Dolapo).
+4. Fix review comments with new commits on the same branch.
+5. Merge into `dev` only after an **Approve** review and green CI.
 
 ## Commit Messages
 
-Use the format `type(scope): short summary`, for example:
+Format: `type(scope): short summary`. Types: `feat`, `fix`, `docs`, `test`, `ci`, `chore`, `refactor`.
 
-- `feat(ai): add inference script with max_new_tokens limit`
-- `fix(frontend): show loading spinner while generating`
-- `docs(research): add model submission for Phi-3-mini`
-- `test(backend): cover empty and oversized prompts`
+- `feat(backend): add study plan endpoint`
+- `fix(frontend): keep newest message clear of sticky composer`
+- `test(qa): cover model HTTP 503 health status`
 
 ## Issues
 
-- Every task should have a GitHub Issue, assigned to the owner and labelled by subteam (`ai`, `backend`, `frontend`, `qa`, `devops`, `docs`).
-- Bugs found during testing are logged with the **Bug report** template.
+- Every task has a GitHub Issue, assigned to its owner and labelled by subteam (`ai`, `backend`, `frontend`, `qa`, `devops`, `docs`).
+- Log bugs with the **Bug report** template (steps, expected, actual).
 - Reference issues in PRs with `Closes #<number>`.
 
-## Code Review Guidelines (for QA/Code Reviewers)
+## Code Review (QA/Code Reviewers)
 
-- Check that the change does what the linked issue asks.
-- Check that CI passes and that tests were added where relevant.
+- Check that the change does what the linked issue asks, and that CI passes.
+- Run it locally when it changes behaviour.
 - Leave specific, constructive comments. Use **Request changes** when something must be fixed.
-- **Approve** only when you are satisfied. Do **not** merge.
+- Finish with **Approve** when satisfied. A comment alone does not count as an approval.
 
-## Code Style
+## Running the Checks Locally
 
-- Python: checked by [`ruff`](https://docs.astral.sh/ruff/). Run `ruff check .` before pushing.
-- Tests: [`pytest`](https://docs.pytest.org/). Run `pytest` before pushing.
-- Tests must **not** download model weights. Mock the model in unit tests.
-
-## Continuous integration
-
-The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests.
-It checks Python formatting rules with Ruff, compiles Python files and runs
-the repository tests. When a backend or frontend package is present, CI also
-installs its locked dependencies and runs the corresponding checks.
-
-For local checks, use Python 3.11 and Node.js 22 (a current 22.x release).
+These are the same checks CI runs ([.github/workflows/ci.yml](.github/workflows/ci.yml)). None of them needs the model.
 
 ```bash
+# Backend (Node.js 22.9+)
+cd backend && npm ci && npm test && cd ..
+
+# Frontend
+cd frontend && npm ci && npm run lint && npm run test:run && npm run build && cd ..
+
+# Repository rules (Python 3.11+)
 python -m pip install -r requirements-dev.txt
 ruff check .
-python -m compileall -q ai backend tests
 python -m pytest -v
-
-# Run when backend/package.json exists
-cd backend
-npm ci
-npm test
-cd ..
-
-# Run when frontend/package.json exists
-cd frontend
-npm ci
-npm run lint
-npm run test:run
-npm run build
-cd ..
 ```
 
-The Node checks are skipped on branches without the relevant package.
-Automated tests should use the existing mocks or in-memory database and must
-not require a running model server or downloaded model weights. The AI smoke
-test requires a local model server and is run manually as described in
-[ai/README.md](ai/README.md).
+Tests must use the existing mocks or the in-memory database (PGlite). The model smoke test (`node ai/smoke-test.js`) needs a running `llama-server` and is run manually.
 
-If CI fails, open the failing job in GitHub Actions, reproduce the command
-locally, fix the issue on the same feature branch, and push the correction.
-Request a QA review once checks pass. The course tutor handles merges into
-`main`.
+If CI fails, open the failing job under **Actions**, reproduce the command locally, fix it on the same branch and push again.

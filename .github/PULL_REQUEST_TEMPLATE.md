@@ -22,8 +22,8 @@ Closes #<issue-number>
 
 ## Checklist
 
-- [ ] Branch is a feature branch from my fork (not `main`)
-- [ ] `ruff check .` and `pytest` pass locally
+- [ ] Feature branch from my fork, targeting `dev` (not `main`)
+- [ ] Checks pass locally (`npm test` in backend; `npm run lint`, `npm run test:run`, `npm run build` in frontend)
 - [ ] No model weight files (`.bin`, `.safetensors`, `.pt`, `.gguf`, …) or secrets (`.env`) committed
 - [ ] No proprietary AI models/APIs used
 - [ ] Docs/README updated if needed

@@ -4,7 +4,7 @@ Every group member must independently research and propose a **different** small
 
 ## How to submit
 
-1. Copy [`TEMPLATE.md`](TEMPLATE.md) to `<your-regno>-<model-name>.md` (e.g. `U22SE1004-phi-3-mini.md`).
+1. Copy [`TEMPLATE.md`](TEMPLATE.md) to `<your-regno>-<model-name>.md` (e.g. `U22SE1004-graft-1b-agentic.md`).
 2. Fill it in.
 3. Open a Pull Request from your fork (branch `docs/model-research-<your-name>`).
 

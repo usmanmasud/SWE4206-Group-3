@@ -1,9 +1,12 @@
-# backend/ — Backend & API Engineering Subteam
+# backend/ — Exam Assistant API
 
-Service layer that wraps the model (e.g. FastAPI, Flask, or an Ollama service).
+Node.js / Express service between the frontend, the exam data and the local GRAFT-1B-Agentic model.
 
-Responsibilities:
-- Expose the model through clean functions or API endpoints.
-- Validate inputs (empty, too long, invalid) and return clear errors.
-- Make sure model weights load dynamically at runtime.
-- Maintain `requirements.txt`.
+- API reference and setup: [API.md](API.md)
+- Testing report: [docs/backend-testing.md](docs/backend-testing.md)
+
+```bash
+npm ci
+npm start      # http://localhost:3000
+npm test       # no model needed
+```
