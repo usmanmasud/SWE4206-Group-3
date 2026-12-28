@@ -16,14 +16,22 @@ Meeting record: [`../meeting-minutes/group-consensus-meeting.md`](../meeting-min
 
 ## 2. Evaluation & Justification
 
-> **TODO (PM):** list every member's candidate in the table and adjust the paragraph to reflect the actual discussion. Keep it to 200 words or fewer, because it becomes Group Report Section 1.
+Members posted their research (name, parameters, license, source, capabilities, limitations, use-case ideas) to the group chat between 13 and 15 December 2026, after the kickoff Google Meet on 13 December. The selection discussion took place in the group chat on **18 December 2026 (about 5:05–7:33 PM)**.
 
-| Candidate (submitted by) | License | Params | Runs on a CPU-only laptop? | Fit for our use cases | Notes |
-|---|---|---|---|---|---|
-| GRAFT-1B-Agentic | Apache-2.0 | ~1B | Yes (Q6_K, ~1 GB RAM) | Good: follows instructions, returns schema-valid JSON | **Selected** |
-| | | | | | |
+| Candidate | Proposed by | Params | License | Notes |
+|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct | Mubaraq, Auwalu, Umar | 1.54B | Apache-2.0 | First choice (3 proposers, strong chatbot); dropped because the PM reported another group had already chosen it |
+| GRAFT-1B | Yasir | ~1B | Apache-2.0 | Proposed as the replacement; the agentic variant was adopted |
+| SmolLM3-3B | Adamu, Abdulhafiz | 3B | Apache-2.0 | Proposed with a CV-analyser idea, which members felt was too complex |
+| Granite-4.0-Micro | Abdussalam | 3B | Apache-2.0 | Proposed for a code-security reviewer |
+| Granite-3.1-1B-A400M-Instruct | Imran | 1.3B (400M active) | Apache-2.0 | Considered |
+| Qwen3-1.7B | Abubakar | 1.7B | Apache-2.0 | Considered (GRAFT's base model) |
+| H2O-Danube2-1.8B-Chat | Joshua | 1.8B | Apache-2.0 | Considered |
+| OLMo-2-0425-1B-Instruct | Stephen | 1B | Apache-2.0 | Considered |
+| HERO-4B | Ridwan | 4B | Apache-2.0 | Coding-agent model; at the size limit and needs an agent framework |
+| FastChat-T5-3B-v1.0 | Rukayya | 3B | Apache-2.0 | Older encoder-decoder model; weaker reasoning |
 
-**Draft justification:** Each member presented one model. The group compared them on (1) an explicit OSI-approved license, (2) size, since the app has to run on members' CPU-only laptops, (3) instruction following and reliable structured (JSON) output for tips and plans, and (4) ease of local serving. GRAFT-1B-Agentic was chosen because it is Apache-2.0 licensed, small enough (~1B, ~970 MB quantized) to run offline through llama.cpp without a GPU, and tuned for agent-style instruction following. That gave dependable JSON output under a schema constraint in our tests. Being Apache-2.0 also lets us release our code under the same license.
+**Justification.** The group first favoured Qwen2.5-1.5B-Instruct, which three members had proposed independently. When the PM reported that another group had already chosen it, Rukayya proposed GRAFT-1B-Agentic, the agentic variant of Yasir's submission, GRAFT-1B. It is derived from Qwen3, so it keeps the qualities the group liked in Qwen while avoiding a duplicate across groups. It is also smaller and faster (~1B parameters, runs on CPU-only laptops), follows system prompts well (keeping a university assistant on topic) and supports single-step tool calling (useful for looking up exam schedules). Rukayya confirmed the official Hugging Face source and its Apache-2.0 license, and the PM accepted it ("GRAFT is a perfect choice"). The use case (an exam assistant) was agreed in the chat on 22 December and confirmed at the Google Meet on 24 December.
 
 ## 3. Application Use Cases (max 3)
 

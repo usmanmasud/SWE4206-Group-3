@@ -50,40 +50,40 @@ Selection process and justification: [docs/model-research/consensus-decision.md]
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Usman Masud Aliyu ⭐ | | [@usmanmasud](https://github.com/usmanmasud) | Project Manager (Meritocratic Governance) |
-| Rukayya Faruk | | [@rukayyafaruk](https://github.com/rukayyafaruk) | Product Owner / Product Analyst |
+| Usman Masud Aliyu ⭐ | CST/22/SWE/00834 | [@usmanmasud](https://github.com/usmanmasud) | Project Manager (Meritocratic Governance) |
+| Rukayya Faruk | CST/22/SWE/00854 | [@rukayyafaruk](https://github.com/rukayyafaruk) | Product Owner / Product Analyst |
 
 ### AI / ML Engineering
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Abdulhafiz Bello | | [@Feeyzo](https://github.com/Feeyzo) | AI/ML Engineer (model setup & smoke test) |
-| Adamu Adamu | | [@adamugbs25](https://github.com/adamugbs25) | AI/ML Engineer |
-| Joshua Amobi Agu | | [@amajostech](https://github.com/amajostech) | AI/ML Engineer |
+| Abdulhafiz Bello Salisu | CST/22/SWE/00814 | [@Feeyzo](https://github.com/Feeyzo) | AI/ML Engineer (model setup & smoke test) |
+| Adamu Adamu | CST/22/SWE/00804 | [@adamugbs25](https://github.com/adamugbs25) | AI/ML Engineer |
+| Joshua Amobi Agu | CST/22/SWE/00805 | [@amajostech](https://github.com/amajostech) | AI/ML Engineer |
 
 ### Backend & API Engineering
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Tat Gerald Stephen | | [@tatstephenweb](https://github.com/tatstephenweb) | Backend Engineer (database schema) |
-| Auwalu Muhammad Izziddin | | [@Auwalyy](https://github.com/Auwalyy) | Backend Engineer (API) |
-| Umar Auwal Saminu | | [@umarauwal](https://github.com/umarauwal) | Backend Engineer (API testing) |
+| Tat Gerald Stephen | CST/22/SWE/00845 | [@tatstephenweb](https://github.com/tatstephenweb) | Backend Engineer (database schema) |
+| Auwalu Muhammad Izziddin | CST/22/SWE/00864 | [@Auwalyy](https://github.com/Auwalyy) | Backend Engineer (API) |
+| Umar Auwal Saminu | CST/22/SWE/00855 | [@umarauwal](https://github.com/umarauwal) | Backend Engineer (API testing) |
 
 ### Frontend / Mobile Engineering
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Mubaraq Ibrahim | | [@Mubarak-Ade](https://github.com/Mubarak-Ade) | Frontend Engineer (Part A: setup & chat UI) |
-| Imran Baba | | [@0v0-NG](https://github.com/0v0-NG) | Frontend Engineer (Part B: response cards) |
-| Abubakar Muhammad Shehu | | [@Abubakarmuhammadshehu](https://github.com/Abubakarmuhammadshehu) | Frontend Engineer |
+| Mubaraq Ibrahim | CST/22/SWE/00825 | [@Mubarak-Ade](https://github.com/Mubarak-Ade) | Frontend Engineer (Part A: setup & chat UI) |
+| Mohammed Imran Baba | CST/22/SWE/00835 | [@0v0-NG](https://github.com/0v0-NG) | Frontend Engineer (Part B: response cards) |
+| Abubakar Muhammad Shehu | _to be added_ | [@Abubakarmuhammadshehu](https://github.com/Abubakarmuhammadshehu) | Frontend Engineer |
 
 ### QA, Testing & DevOps
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Ridwan Dolapo | | [@ridwanabdulhamid7](https://github.com/ridwanabdulhamid7) | DevOps / Repository Manager (Consensus) |
-| Yasir Isiaka Sallau | | [@Yasir5670](https://github.com/Yasir5670) | QA & Test Engineer / Code Reviewer (manual testing) |
-| Abdussalam Muhammad Hassan | | [@Abdulsmh](https://github.com/Abdulsmh) | QA & Test Engineer / Code Reviewer (automated tests, CI) |
+| Abdulhamid Ridwan Dolapo | CST/22/SWE/00815 | [@ridwanabdulhamid7](https://github.com/ridwanabdulhamid7) | DevOps / Repository Manager (Consensus) |
+| Yasir Isiaka Sallau | CST/22/SWE/00844 | [@Yasir5670](https://github.com/Yasir5670) | QA & Test Engineer / Code Reviewer (manual testing) |
+| Abdussalam Muhammad Hassan | CST/23/SWE/01134 | [@Abdulsmh](https://github.com/Abdulsmh) | QA & Test Engineer / Code Reviewer (automated tests, CI) |
 
 ---
 

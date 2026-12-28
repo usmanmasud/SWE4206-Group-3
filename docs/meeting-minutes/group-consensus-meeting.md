@@ -1,52 +1,54 @@
 # Group Consensus Meeting Record
 
-**Deadline:** on or before 17 December 2026
+Group 3's model selection took place over two Google Meet calls and a group-chat discussion.
+
+## 1. Kickoff meeting: Google Meet
 
 | Field | Details |
 |---|---|
-| Date | <DD December 2026> |
-| Time | <HH:MM – HH:MM (timezone)> |
+| Date | 13 December 2026 |
+| Time | About 8:06 PM – 8:29 PM (WAT) |
 | Platform | Google Meet |
-| Chaired by | <PM name> |
-| Minutes taken by | <name> |
+| Chaired by | Usman Masud Aliyu (PM) |
 
-## Attendance Screenshot
+**Outcome** (summary posted to the group at 8:29 PM):
+- Every member independently researches one open-source small LLM (under 4B parameters) and shares its name, parameters, license, official link, capabilities and limitations.
+- Everyone proposes realistic application ideas and shares their GitHub username.
 
-Save the screenshot to this folder as `group-consensus-attendance.png`. It must clearly show **all participants' names**.
+Attendance screenshot: `kickoff-attendance.png` _(to be added)_
+Attendees / absentees: _to be completed from the screenshot_
 
-![Attendance](group-consensus-attendance.png)
+## 2. Model consensus discussion: group chat
 
-## Attendees
-
-| Name | Reg. No. |
+| Field | Details |
 |---|---|
-| | |
+| Date | 18 December 2026 |
+| Time | About 5:05 PM – 7:33 PM (WAT) |
+| Platform | Group chat (WhatsApp) |
 
-## Absentees
+**Discussion and decision:**
+1. The PM asked which model the group would select. Imran suggested choosing the application first and then the best-fitting model.
+2. Rukayya proposed Qwen2.5-1.5B-Instruct, which three members had researched. Adamu proposed an AI CV analyser.
+3. The PM reported that another group had already chosen that model, so the group needed another option.
+4. Rukayya proposed **GRAFT-1B-Agentic**: it is smaller and faster, supports tool calling, follows system prompts well and is derived from Qwen3. She confirmed the official Hugging Face link and its Apache-2.0 license.
+5. **Decision:** the PM accepted GRAFT-1B-Agentic as the group's model.
 
-| Name | Reg. No. |
+Full justification: [`../model-research/consensus-decision.md`](../model-research/consensus-decision.md)
+
+## 3. Confirmation and task planning: Google Meet
+
+| Field | Details |
 |---|---|
-| | |
+| Date | 24 December 2026 |
+| Time | 8:00 PM (WAT) |
+| Platform | Google Meet |
+| Chaired by | Rukayya Faruk (Product Analyst, standing in for the PM) |
 
-<If everyone attended, delete the table and write: **Absentees: None**>
+**Outcome:** confirmed the model (official link shared in the meeting) and the Exam Assistant product (functional and non-functional requirements in `Exam_Assistant_Product_Analysis.docx`), and agreed how each subteam would split its tasks.
 
-## Agenda
+Attendance screenshot: `planning-attendance.png` _(to be added)_
+Attendees / absentees: _to be completed from the screenshot_
 
-1. Review each member's model submission.
-2. Discuss trade-offs (license, size, quality, hardware).
-3. Reach consensus on one model.
-4. Agree on use cases (max 3) and key capabilities.
-5. Confirm subteams, leads and roles.
+## Subteams (final, 23 December 2026)
 
-## Decisions
-
-- **Selected model:** 
-- **Reason:** 
-- **Use cases:** 
-- **Subteam leads confirmed:** 
-
-## Action Items
-
-| Task | Owner | Due |
-|---|---|---|
-| | | |
+See the team tables in the [README](../../README.md#4-team-subteams--roles).
