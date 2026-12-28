@@ -1,0 +1,3 @@
+# Lightweight tools used by CI. Installing these does NOT download any model.
+pytest>=8.0
+ruff>=0.5

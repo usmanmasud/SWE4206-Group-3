@@ -1,0 +1,15 @@
+# Dependency files for the Exam Assistant
+#
+# The application is written in JavaScript/TypeScript, so its dependencies are
+# declared (and locked) in the Node.js equivalents of this file:
+#
+#   backend/package.json   + backend/package-lock.json    (Express, pg, cors)
+#   frontend/package.json  + frontend/package-lock.json   (React, Vite, Tailwind, Axios, Zustand)
+#
+# Install them with:   cd backend && npm ci      and      cd frontend && npm ci
+#
+# The model (GRAFT-1B-Agentic, GGUF) is NOT a package dependency. It is downloaded
+# separately and served by llama.cpp at runtime; see ai/README.md.
+#
+# Python is used only for lightweight repository checks in CI:
+-r requirements-dev.txt
