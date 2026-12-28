@@ -194,3 +194,30 @@ test('a bad model reply is retried once, then reported', async (t) => {
   assert.equal(body.error.code, 'MODEL_BAD_RESPONSE');
   assert.equal(modelRequests.length, 2);
 });
+
+
+test('health reports offline when the model server responds with HTTP 503', async (t) => {
+  const unavailableModel = http.createServer((req, res) => {
+    res.writeHead(503, { 'Content-Type': 'application/json' });
+    res.end('{}');
+  });
+
+  const port = await listen(unavailableModel);
+  const { server, base: url } = await start(`http://127.0.0.1:${port}`);
+
+  t.after(() => {
+    server.close();
+    server.closeAllConnections();
+    unavailableModel.close();
+    unavailableModel.closeAllConnections();
+  });
+
+  const response = await fetch(`${url}/api/health`);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    status: 'ok',
+    model: 'offline',
+  });
+});
+
