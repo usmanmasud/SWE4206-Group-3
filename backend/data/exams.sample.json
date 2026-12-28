@@ -1,0 +1,27 @@
+[
+  {
+    "code": "SWE4206",
+    "title": "Open-Source Software Development and Applications",
+    "date": "2027-01-15",
+    "time": "10:00 AM",
+    "venue": "Computer Science Hall",
+    "topics": [
+      "Version control & distributed Git workflows",
+      "Open-source licensing & compliance",
+      "Community governance & contribution models",
+      "Continuous integration & issue triage"
+    ]
+  },
+  {
+    "code": "CSC301",
+    "title": "Algorithms and Data Structures",
+    "date": "2027-01-12",
+    "time": "09:00 AM – 12:00 PM",
+    "venue": "Main Science Hall B, Room 204",
+    "topics": [
+      "Asymptotic notation & recurrences",
+      "Trees, heaps & graph traversal",
+      "Dynamic programming & greedy algorithms"
+    ]
+  }
+]
