@@ -57,9 +57,9 @@ Selection process and justification: [docs/model-research/consensus-decision.md]
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Abdulhafiz Bello | | | AI/ML Engineer |
-| Adamu Adamu | | | AI/ML Engineer |
-| Joshua Amobi Agu | | | AI/ML Engineer |
+| Abdulhafiz Bello | | [@Feeyzo](https://github.com/Feeyzo) | AI/ML Engineer (model setup & smoke test) |
+| Adamu Adamu | | [@adamugbs25](https://github.com/adamugbs25) | AI/ML Engineer |
+| Joshua Amobi Agu | | [@amajostech](https://github.com/amajostech) | AI/ML Engineer |
 
 ### Backend & API Engineering
 
@@ -75,13 +75,13 @@ Selection process and justification: [docs/model-research/consensus-decision.md]
 |---|---|---|---|
 | Mubaraq Ibrahim | | [@Mubarak-Ade](https://github.com/Mubarak-Ade) | Frontend Engineer (Part A: setup & chat UI) |
 | Imran Baba | | [@0v0-NG](https://github.com/0v0-NG) | Frontend Engineer (Part B: response cards) |
-| Abubakar Muhammad Shehu | | | Frontend Engineer |
+| Abubakar Muhammad Shehu | | [@Abubakarmuhammadshehu](https://github.com/Abubakarmuhammadshehu) | Frontend Engineer |
 
 ### QA, Testing & DevOps
 
 | Name | Reg. No. | GitHub Username | Role |
 |---|---|---|---|
-| Ridwan Dolapo | | | DevOps / Repository Manager (Consensus) |
+| Ridwan Dolapo | | [@ridwanabdulhamid7](https://github.com/ridwanabdulhamid7) | DevOps / Repository Manager (Consensus) |
 | Yasir Isiaka Sallau | | [@Yasir5670](https://github.com/Yasir5670) | QA & Test Engineer / Code Reviewer (manual testing) |
 | Abdussalam Muhammad Hassan | | [@Abdulsmh](https://github.com/Abdulsmh) | QA & Test Engineer / Code Reviewer (automated tests, CI) |
 
