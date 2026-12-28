@@ -75,7 +75,7 @@ Selection process and justification: [docs/model-research/consensus-decision.md]
 |---|---|---|---|
 | Mubaraq Ibrahim | CST/22/SWE/00825 | [@Mubarak-Ade](https://github.com/Mubarak-Ade) | Frontend Engineer (Part A: setup & chat UI) |
 | Mohammed Imran Baba | CST/22/SWE/00835 | [@0v0-NG](https://github.com/0v0-NG) | Frontend Engineer (Part B: response cards) |
-| Abubakar Muhammad Shehu | _to be added_ | [@Abubakarmuhammadshehu](https://github.com/Abubakarmuhammadshehu) | Frontend Engineer |
+| Abubakar Muhammad Shehu | CST/19/SWE/00279 | [@Abubakarmuhammadshehu](https://github.com/Abubakarmuhammadshehu) | Frontend Engineer |
 
 ### QA, Testing & DevOps
 

@@ -22,7 +22,7 @@ Each member's individually researched model, as submitted to the group chat.
 
 | # | Name | Reg. No. | Model Submitted |
 |---|---|---|---|
-| 1 | Usman Masud Aliyu | CST/22/SWE/00834 | _to be added_ |
+| 1 | Usman Masud Aliyu | CST/22/SWE/00834 | TinyLlama-1.1B-Chat-v1.0 |
 | 2 | Rukayya Faruk | CST/22/SWE/00854 | FastChat-T5-3B-v1.0 |
 | 3 | Abdulhafiz Bello Salisu | CST/22/SWE/00814 | SmolLM3-3B |
 | 4 | Adamu Adamu | CST/22/SWE/00804 | SmolLM3-3B |
@@ -32,7 +32,7 @@ Each member's individually researched model, as submitted to the group chat.
 | 8 | Umar Auwal Saminu | CST/22/SWE/00855 | Qwen2.5-1.5B-Instruct |
 | 9 | Mubaraq Ibrahim | CST/22/SWE/00825 | Qwen2.5-1.5B-Instruct |
 | 10 | Mohammed Imran Baba | CST/22/SWE/00835 | Granite-3.1-1B-A400M-Instruct |
-| 11 | Abubakar Muhammad Shehu | _to be added_ | Qwen3-1.7B |
+| 11 | Abubakar Muhammad Shehu | CST/19/SWE/00279 | Qwen3-1.7B |
 | 12 | Abdulhamid Ridwan Dolapo | CST/22/SWE/00815 | HERO-4B |
 | 13 | Yasir Isiaka Sallau | CST/22/SWE/00844 | GRAFT-1B |
 | 14 | Abdussalam Muhammad Hassan | CST/23/SWE/01134 | Granite-4.0-Micro |
